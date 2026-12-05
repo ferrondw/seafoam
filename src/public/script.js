@@ -16,7 +16,6 @@ async function enqueue() {
 
 async function renderQueue(data) {
     const queue = JSON.parse(data);
-    if (queue.length < 1) return;
 
     var html = '';
     queue.forEach(job => {

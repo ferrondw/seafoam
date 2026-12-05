@@ -18,7 +18,7 @@ server.listen(config.port, () => {
 });
 
 await ProviderRegistry.Refresh();
-Queue.EventEmitter.on('changed', () => { broadcast({type: 'queue:update', message: JSON.stringify(Queue.Jobs)}); });
+Queue.EventEmitter.on('changed', () => { broadcast({ type: 'queue:update', message: JSON.stringify(Queue.Jobs) }); });
 
 function broadcast(data: { type: string, message: string }): void {
 	wss.clients.forEach(client => {
@@ -33,6 +33,7 @@ function send(ws: WebSocket, data: { type: string, message: string }): void {
 }
 
 wss.on("connection", ws => {
+	send(ws, { type: 'queue:update', message: JSON.stringify(Queue.Jobs) });
 
 	ws.on("message", (data: RawData) => {
 		var parsed: { type: string, message: string };

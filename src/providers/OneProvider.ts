@@ -10,7 +10,7 @@ export default class OneProvider extends Provider {
     public Supports(uri: URL): boolean { return uri.host.includes('one') }
 
     public async Download(url: URL, progress: Progress<ProviderProgress>, signal: AbortSignal): Promise<ProviderResult> {
-        for (let index = 0; index < 100; index++) {
+        for (let index = 0; index <= 100; index++) {
             progress.Report(new ProviderProgress(index, "Downloading one thing..."));
             await setTimeout(20);
         }
