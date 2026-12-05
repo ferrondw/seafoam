@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>seafoam</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <img src="assets/images/header.png" alt="seafoam">
+    <div class="searchContainer">
+        <input id="search" type="text" placeholder="put link here" oninput="validateUrl()" />
+        <button onclick="enqueue()" id="enqueueButton" class="hidden">+</button>
+    </div>
+
+    <div id="queue"></div>
+    </div>
+</body>
+
+</html>

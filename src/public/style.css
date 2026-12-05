@@ -1,0 +1,95 @@
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #000;
+    color: #eee;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+img {
+    width: 350px;
+    height: auto;
+    align-self: center;
+}
+
+.searchContainer {
+    width: 400px;
+    align-self: center;
+    background: #0000;
+    border: 1px solid #666;
+    border-radius: 12px;
+    color: #eee;
+    transition: all ease-in-out 0.2s;
+    display: flex;
+    flex-direction: row;
+
+    &:focus-within {
+        outline: none;
+        border: 1px solid #ddd;
+        transition: all ease-in-out 0.2s;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px 16px;
+        background: none;
+        border: none;
+        color: #eee;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    button {
+        width: 60px;
+        height: 100%;
+        background: none;
+        color: #eee;
+        border: none;
+        border-left: 1px solid #666;
+        pointer-events: auto;
+        transition: all ease-in-out 0.2s;
+        font-size: 24px;
+        cursor: pointer;
+
+        &.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transition: all ease-in-out 0.2s;
+        }
+    }
+}
+
+button {
+    width: 300px;
+    align-self: center;
+}
+
+p {
+    align-self: center;
+}
+
+#queue {
+    align-self: center;
+    border: 1px solid #666;
+    height: 300px;
+    width: 500px;
+    overflow-y: scroll;
+    padding: 12px;
+    border-radius: 12px;
+
+    .job {
+        align-self: center;
+        border: 1px solid #666;
+        border-radius: 8px;
+        padding: 8px 16px;
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+}
